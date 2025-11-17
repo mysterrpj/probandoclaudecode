@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  password      String
+  phone         String?
+  role          String    @default("user") // user, admin
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  memberships   Membership[]
+  payments      Payment[]
+}
+
+model MembershipPlan {
+  id            String    @id @default(cuid())
+  name          String
+  description   String
+  price         Float
+  duration      Int       // Duration in days
+  features      String    // JSON string of features
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  memberships   Membership[]
+  stripePriceId String?   // Stripe Price ID for payment integration
+}
+
+model Membership {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId        String
+  plan          MembershipPlan @relation(fields: [planId], references: [id])
+  startDate     DateTime
+  endDate       DateTime
+  status        String    @default("active") // active, expired, cancelled
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Payment {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount          Float
+  currency        String    @default("USD")
+  status          String    // pending, completed, failed
+  stripeSessionId String?   // Stripe Checkout Session ID
+  stripePaymentId String?   // Stripe Payment Intent ID
+  planName        String
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Class {
+  id          String    @id @default(cuid())
+  name        String
+  description String
+  instructor  String
+  schedule    String    // JSON string with day and time
+  capacity    Int
+  duration    Int       // Duration in minutes
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
