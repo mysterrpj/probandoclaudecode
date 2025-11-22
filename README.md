@@ -111,6 +111,40 @@ npm start
 npm run lint
 ```
 
+## Despliegue en Vercel
+
+### Opción 1: Despliegue Automático (Recomendado)
+
+1. Ve a [Vercel](https://vercel.com) y crea una cuenta (puedes usar GitHub)
+2. Haz clic en "Add New Project"
+3. Importa el repositorio `mysterrpj/probandoclaudecode`
+4. Configura las variables de entorno:
+   - `NEXTAUTH_SECRET` - Genera uno con: `openssl rand -base64 32`
+   - `NEXTAUTH_URL` - Se configurará automáticamente por Vercel
+   - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` - Tu key pública de Stripe
+   - `STRIPE_SECRET_KEY` - Tu key secreta de Stripe
+   - `STRIPE_WEBHOOK_SECRET` - Tu webhook secret de Stripe
+5. Haz clic en "Deploy"
+
+¡Tu aplicación estará disponible en un enlace como `https://tu-proyecto.vercel.app`!
+
+### Opción 2: Despliegue con CLI
+
+```bash
+# Instalar Vercel CLI
+npm i -g vercel
+
+# Desplegar
+vercel
+
+# Para producción
+vercel --prod
+```
+
+### Preview Links
+
+Cada vez que hagas push a una rama, Vercel creará automáticamente un enlace de preview único para esa versión.
+
 ## Licencia
 
 MIT License - Libre para uso personal y comercial.
